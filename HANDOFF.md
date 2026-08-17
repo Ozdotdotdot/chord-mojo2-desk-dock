@@ -2,26 +2,25 @@
 
 **For:** GPT Sol, or whoever picks this up next
 **Repo:** `/Users/ozairkhan/code-repos/chord-mojo2-desk-dock/`
-**Status:** design is sound and printed once. It did not fit, the reason is fully
-understood, and the fix is three numbers. Nothing is mysterious anymore.
+**Status:** the failed first-print dimensions are fixed, the ledges are now 14 mm,
+the backplate corners are square, and the volume-button opening is closed at the
+ledge's free edge as clarified by the user's photo. This revision awaits validation.
 
 ---
 
 ## 0. 🔴 Read this before you touch anything
 
-### 0.1 The three-line fix that has not been applied yet
-The `.scad` deliberately carries the **as-printed** device dimensions, which are wrong:
+### 0.1 The three-line fix has now been applied
+The `.scad` now carries the confirmed device dimensions:
 
 ```
 dac_x = 77.82;   dac_y = 57.21;   dac_z = 17.98;    // as-printed, WRONG
 dac_x = 83.0;    dac_y = 61.9;    dac_z = 21.5;     // correct
 ```
 
-They are left wrong on purpose so the file is a faithful record of the physical part in
-the user's hand. **Apply the fix when the user says to reprint, not before.** Everything
-downstream is parametric, so it is genuinely just those three lines. Predicted result
-(dry-run verified): outer **90 × 68.9 × 27.5 mm**, pocket **62.9 wide × 22.0 clear**,
-finger channel 35.9 mm.
+The old values describe only the failed physical print. The corrected model should be
+outer **90 × 68.9 × 27.4 mm**, with a **62.9 mm × 21.9 mm** clear pocket. With the
+14 mm ledges, its finger channel is **34.9 mm**.
 
 ### 0.2 Something has been reverting this directory
 Three times — **21:56, 22:08:47, 22:16:46** — the whole folder was silently rolled back
@@ -34,9 +33,9 @@ closed OpenSCAD. But the 22:16 event happened after that, so **there may be a se
 cause still running** — a file-sync client, or another agent session working the same
 folder. If your edits vanish, this is why. Check `git status` before and after.
 
-**Commit early and often.** Git already saved this project once:
-commit `82ebc6e` held the good geometry when disk and `HEAD` had both been clobbered,
-and `git checkout 82ebc6e -- "Chord Mojo 2 hanging mount.scad"` recovered it instantly.
+**Commit early and often.** Git already saved this project once when the working file
+was clobbered. The exploratory history was intentionally squashed after the baseline
+was recovered; `3ff9b00` is the clean as-printed ground-zero snapshot.
 
 ### 0.3 Do not redesign the volume-ball cutout without a picture
 See §6.3. Two blind attempts, two regressions. The user has the printed part in hand and
@@ -128,19 +127,18 @@ diagnosis down a rabbit hole; it was just the flare, and it matches to 0.21 mm.
 
 ## 3. Current file state — the fingerprint
 
-The `.scad` is the **as-printed configuration, restored verbatim**. Verify with:
+The `.scad` is the corrected next-print configuration. Verify with:
 
 ```
-outer 84.82 × 64.21 × 23.88 mm | pocket 58.21 × 18.38
-485 vertices / 970 facets, manifold, genus 1
-lip_depth 13.5 | button_open_h 7.0 | button_open_margin 7.0
-plate_notch_depth 12.5 | plate_corner_r 4.0 | clr_y 0.50 | clr_z 0.40
+outer 90 × 68.9 × 27.4 mm | pocket 62.9 × 21.9
+lip_depth 14.0 | button_open_h 7.0 | button_open_margin 7.0
+button_edge_t 2.5 | plate_notch_depth 12.5 | plate_corner_r 0
+clr_y 0.50 | clr_z 0.40
 ```
 
 **A file showing `lip_depth 5.0`, or `plate_notch_depth 5.0`, or a full-height ball
-cutout, is the wrong lineage.** That variant has appeared repeatedly (it is in commits
-`879c537` and `225e888`, under confident-sounding messages). The user identified it
-immediately as "rails way too short."
+cutout, is the wrong lineage.** That obsolete variant appeared repeatedly before the
+history squash. The user identified it immediately as "rails way too short."
 
 ---
 
@@ -203,34 +201,20 @@ wide**.
 **6.1 Rails.** Two rails parallel to X: vertical wall for lateral containment, plus a
 horizontal **ledge** the DAC rests on. Gravity does the holding.
 
-**6.2 Ledge depth `lip_depth = 13.5`.** The user asked for these progressively deeper
-(2.5 → 9 → 13.5) for confident support. Constraint: the clear finger channel between the
-two ledges must stay wide enough to run a finger through and drag the DAC out — echoed
-on every build. Keep it above ~25 mm. At 13.5 it is 31.2 mm. **Needs supports to print.**
+**6.2 Ledge depth `lip_depth = 14.0`.** The user asked for deeper ledges for confident
+support. The clear finger channel must stay above ~25 mm so a finger can drag the DAC
+out. It is now 34.9 mm with the corrected device width. **Needs supports to print.**
 
-**6.3 Volume-ball scallop — the open request.** Currently a shallow scallop, 53.3 mm
-wide × 7 mm up from the rail's exposed bottom edge, r4 corners, removing wall + ledge
-across its span. Leaving the ledge would put a 13.5 mm roof under a downward-facing
-button, so full removal is deliberate.
-
-The user wants the **loop closed** — the scallop's rounded ends currently run off the
-rail's bottom edge. Two attempts, both reverted:
-- added a strip along the bottom of the **vertical wall**, closing it into a stadium →
-  *"wrong end of the railing"*;
-- moved the window into the **ledge** and filled the vertical wall solid → *"you filled
-  in the entire wall when you weren't supposed to"*, a straight regression.
-
-**Which edge closes it was never established.** The blocker is that the agent could not
-see the user's photo. **Get a picture, a sketch, or a very explicit verbal description
-before attempting a third time.**
+**6.3 Volume-ball scallop.** The user's photo clarified the request: retain the shallow
+opening through the vertical wall and ledge, but leave a `button_edge_t = 2.5` strip at
+the ledge's inner/free edge. That strip closes the loop without restoring the wall or
+putting the full 14 mm ledge beneath the downward-facing buttons.
 
 **6.4 Home end.** Not corner tabs — a full-width slab with a rounded cable window. The
 remaining low **sill** (`stop_sill_h = 6.5`) is the actual stop: full width, ties the
 rails together, and sits in the band the reference shows no connector reaches.
 
-**6.5 Square corners.** The user asked for `plate_corner_r = 0` to match the crisp
-corners everywhere else. **This is currently 4.0** because the as-printed file had it
-rounded and faithfulness won. Apply the 0 when doing the next real revision.
+**6.5 Square corners.** `plate_corner_r = 0`, matching the crisp corners elsewhere.
 
 ---
 
@@ -265,13 +249,11 @@ should pick name and visibility.
 
 ## 8. Next actions, in order
 
-1. **Get the ball cutout clarified with a picture** (§6.3). Blocked on visual input.
-2. **Apply the three-line dimension fix** (§0.1) when the user is ready to reprint, and
-   set `plate_corner_r = 0` at the same time (§6.5).
-3. **Re-measure the two ball X positions** (§2.1) — the largest remaining unknown, and
+1. **Inspect and validate the new loop closure** from underside and button-rail renders.
+2. **Re-measure the two ball X positions** (§2.1) — the largest remaining unknown, and
    tightening the opening buys back shielding.
-4. **Consider a fit gauge before any full reprint.** A previous session had one: three
+3. **Consider a fit gauge before any full reprint.** A previous session had one: three
    ~18 mm coupons of the rail cross-section at 0.0 / 0.5 / 1.0 mm extra clearance,
    labelled, ~20 minutes to print. It was lost in a revert but is trivial to rebuild, and
    the part is now 90 × 69 × 28 mm, so a wasted full print is expensive.
-5. **Identify what keeps reverting the folder** (§0.2) before doing sustained work.
+4. **Identify what keeps reverting the folder** (§0.2) before doing sustained work.

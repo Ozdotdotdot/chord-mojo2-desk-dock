@@ -1,11 +1,9 @@
 // =====================================================================
 //  CHORD MOJO 2 — UNDER-DESK HANGING DOCK
 //
-//  *** THIS IS THE AS-PRINTED CONFIGURATION. ***
-//  Restored verbatim to the version that was actually printed and held
-//  in hand.  Every attempt to improve the button cutout after this point
-//  made it worse and has been thrown away.  If you are changing this
-//  file, change ONE thing at a time.
+//  Revision after the first physical fit test.  The corrected device
+//  dimensions are independently confirmed by fresh measurements and
+//  Chord's published specification.
 //
 //  !! IF YOU HAVE THIS FILE OPEN IN THE OPENSCAD GUI !!
 //     OpenSCAD's editor keeps its own copy in memory and writes it back
@@ -25,12 +23,10 @@
 //    Mojo 2 goes in UPSIDE DOWN, so its volume balls face the floor
 //    and you can reach up under the desk and thumb them.
 //
-//  KNOWN ISSUE WITH THIS EXACT FILE
-//    It did not fit the DAC.  The cause is NOT the geometry — it is the
-//    three dac_* numbers below, which were measured with mis-calibrated
-//    calipers and are 3.5-5 mm undersized.  Fixing it is a three-line edit
-//    and changes nothing about the shapes.  It is left wrong here on
-//    purpose so that this file is a faithful record of what was printed.
+//  FIRST-PRINT FIT ISSUE (FIXED IN THIS REVISION)
+//    The first print did not fit the DAC.  The cause was NOT the geometry;
+//    its three dac_* measurements came from mis-calibrated calipers and
+//    were 3.5-5 mm undersized.  The corrected values are used below.
 //
 //    Proof, so nobody re-litigates it:
 //      recalibrated DAC .......... 83.0 x 61.9 x 21.5
@@ -44,10 +40,9 @@
 //    The numbers it was built from were not.
 //
 //  IDENTIFYING A BAD REVERT AT A GLANCE (this has bitten three times)
-//    as-printed: lip_depth 13.5 | button_open_h 7.0 | button_open_margin
-//    7.0 | plate_notch_depth 12.5 | plate_corner_r 4.0
-//    outer 84.82 x 64.21 x 23.88 mm, pocket 58.21 x 18.38
-//    485 vertices / 970 facets, manifold, genus 1
+//    current: lip_depth 14.0 | button_open_h 7.0 | button_open_margin
+//    7.0 | button_edge_t 2.5 | plate_notch_depth 12.5 |
+//    plate_corner_r 0
 //    A file showing lip_depth 5.0, or a full-height ball cutout, or
 //    plate_notch_depth 5.0, is NOT this version.
 //
@@ -63,17 +58,15 @@
 //        It also wraps the corner and bites into the adjacent face; after
 //        our flip that face is the BACKPLATE, hence plate_notch_*.
 //
-//  OUTSTANDING REQUEST, NOT YET IMPLEMENTED
-//    The scallop's rounded ends run off the rail's bottom edge, and the
-//    user wants that loop closed.  Two blind attempts failed (one added a
-//    strip along the vertical wall; one moved the window into the ledge
-//    and filled the wall solid — a straight regression).  DO NOT attempt
-//    a third time without a picture or sketch in hand.
+//  VOLUME-BUTTON LOOP
+//    The opening still passes through the wall and ledge so the downward-
+//    facing buttons remain accessible.  A strip at the ledge's INNER/FREE
+//    edge closes the loop, as clarified from the user's reference image.
 //
 //  PRINTING
 //    Backplate FLAT ON THE BED, rails pointing up.  The desk-contact face
 //    is then the smooth first layer, which is what Command strips want.
-//    SUPPORTS: ON.  The 13.5 mm ledges cannot bridge.  They sit in the
+//    SUPPORTS: ON.  The 14 mm ledges cannot bridge.  They sit in the
 //    open channel so they break out easily — but scrape the ledge top
 //    faces flat afterwards, that is the surface the DAC slides on.
 //    PETG or PLA, 0.2 mm layers, 3 perimeters, >=25% infill.
@@ -82,15 +75,10 @@
 
 // ======================= USER PARAMETERS =============================
 
-/* ---- The device itself ----
-   !! THESE THREE ARE KNOWN WRONG — see the header.
-      As printed: 77.82 / 57.21 / 17.98
-      Correct:    83.0  / 61.9  / 21.5
-      Left at the as-printed values so this file matches the physical
-      part.  Change all three together when you are ready to reprint. */
-dac_x            = 77.82;  // long axis  (aux port end  ->  power/data end)
-dac_y            = 57.21;  // width / depth
-dac_z            = 17.98;  // height at thickest point (incl. rubber feet)
+/* ---- The device itself ---- */
+dac_x            = 83.0;   // long axis  (aux port end  ->  power/data end)
+dac_y            = 61.9;   // width / depth
+dac_z            = 21.5;   // height at thickest point (incl. rubber feet)
 
 /* ---- Fit clearances.  Bigger = looser.  Do NOT go below ~0.3. ---- */
 clr_y            = 0.50;   // gap on EACH side, width-wise (total 1.0 mm)
@@ -98,8 +86,8 @@ clr_z            = 0.40;   // gap above the DAC, under the backplate
 
 /* ---- Rail structure ---- */
 wall_t           = 3.0;    // thickness of each vertical rail wall
-lip_depth        = 13.5;   // how far the ledge reaches in under the DAC.
-                           // THIS IS THE AS-PRINTED DEPTH.  Deep ledge =
+lip_depth        = 14.0;   // how far the ledge reaches in under the DAC.
+                           // Deep ledge =
                            // confident support.  Needs supports to print.
                            // Clear finger channel between the two ledges
                            // is echoed on load — keep it above ~25 mm.
@@ -108,9 +96,7 @@ lip_t            = 2.5;    // thickness of that ledge (its load-bearing web)
 /* ---- Backplate (the Command-strip surface) ---- */
 plate_t          = 3.0;    // backplate thickness
 plate_extra_y    = 0.0;    // extra flat width beyond the rails, each side
-plate_corner_r   = 4.0;    // as-printed value.  (User later asked for 0 =
-                           // square corners, to match the rest of the part.
-                           // Left at 4.0 here to stay faithful.)
+plate_corner_r   = 0;      // square corners, matching the rest of the part
 
 /* ---- Volume-ball scallop (cut into the button-side rail) ---- */
 // X positions measured from the AUX / headphone end of the DAC.
@@ -125,6 +111,8 @@ button_open_h      = 7.0;   // HOW FAR UP THE RAIL it reaches, from the
                             // finger relief, leaving ~14 mm (2/3) of rail
                             // wall intact as a skirt.
 button_open_r      = 4.0;   // corner radius, in side view and in plan
+button_edge_t      = 2.5;   // strip at the ledge's free edge; closes the
+                            // opening into a loop without filling the wall
 button_center_post = 0;     // 0 = one continuous opening.  Set e.g. 8 to
                             // leave a support post in the middle.
 
@@ -308,8 +296,9 @@ module stopper_end() {
 
 
 // ---- Volume-ball scallop -------------------------------------------
-// Removes the vertical wall AND the ledge across the span — leaving the
-// ledge would put a 13.5 mm roof under a downward-facing button.
+// Removes the vertical wall AND most of the ledge across the span.  The
+// outermost button_edge_t of the ledge remains to close the loop at the
+// rail's free edge, while the opening still reaches the wall and buttons.
 // The cut is the INTERSECTION of two extrusions, which is what gives it
 // radiused corners seen from the side AND from below.
 module button_opening() {
@@ -331,7 +320,8 @@ module rail_cut(x0, x1) {
         // plan view (X-Y): open at the wall, radiused at the ledge's inner edge
         translate([0, 0, -1])
             linear_extrude(height = button_open_h + 2)
-                plan_slot(x0, x1, -wall_t - 1, lip_depth, button_open_r);
+                    plan_slot(x0, x1, -wall_t - 1,
+                              lip_depth - button_edge_t, button_open_r);
     }
 }
 
