@@ -78,7 +78,7 @@
 /* ---- The device itself ---- */
 dac_x            = 83.0;   // long axis  (aux port end  ->  power/data end)
 dac_y            = 61.9;   // width / depth
-dac_z            = 21.5;   // height at thickest point (incl. rubber feet)
+dac_z            = 22.8;   // maximum height, including the rubber feet
 
 /* ---- Fit clearances.  Bigger = looser.  Do NOT go below ~0.3. ---- */
 clr_y            = 0.75;   // gap on EACH side, width-wise (total 1.5 mm)
