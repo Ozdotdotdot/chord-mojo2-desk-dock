@@ -81,8 +81,9 @@ dac_y            = 61.9;   // width / depth
 dac_z            = 21.5;   // height at thickest point (incl. rubber feet)
 
 /* ---- Fit clearances.  Bigger = looser.  Do NOT go below ~0.3. ---- */
-clr_y            = 0.50;   // gap on EACH side, width-wise (total 1.0 mm)
-clr_z            = 0.40;   // gap above the DAC, under the backplate
+clr_y            = 0.75;   // gap on EACH side, width-wise (total 1.5 mm)
+clr_z            = 0.75;   // vertical gap above the DAC; deliberately
+                           // generous for print variation and easy sliding
 
 /* ---- Rail structure ---- */
 wall_t           = 3.0;    // thickness of each vertical rail wall

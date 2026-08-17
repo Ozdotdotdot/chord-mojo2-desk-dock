@@ -19,8 +19,8 @@ dac_x = 83.0;    dac_y = 61.9;    dac_z = 21.5;     // correct
 ```
 
 The old values describe only the failed physical print. The corrected model should be
-outer **90 × 68.9 × 27.4 mm**, with a **62.9 mm × 21.9 mm** clear pocket. With the
-14 mm ledges, its finger channel is **34.9 mm**.
+outer **90 × 69.4 × 27.75 mm**, with a **63.4 mm × 22.25 mm** clear pocket. With the
+14 mm ledges, its finger channel is **35.4 mm**.
 
 ### 0.2 Something has been reverting this directory
 Three times — **21:56, 22:08:47, 22:16:46** — the whole folder was silently rolled back
@@ -130,10 +130,10 @@ diagnosis down a rabbit hole; it was just the flare, and it matches to 0.21 mm.
 The `.scad` is the corrected next-print configuration. Verify with:
 
 ```
-outer 90 × 68.9 × 27.4 mm | pocket 62.9 × 21.9
+outer 90 × 69.4 × 27.75 mm | pocket 63.4 × 22.25
 lip_depth 14.0 | button_open_h 7.0 | button_open_margin 7.0
 button_edge_t 2.5 | plate_notch_depth 12.5 | plate_corner_r 0
-clr_y 0.50 | clr_z 0.40
+clr_y 0.75 per side | clr_z 0.75
 ```
 
 **A file showing `lip_depth 5.0`, or `plate_notch_depth 5.0`, or a full-height ball
@@ -203,7 +203,7 @@ horizontal **ledge** the DAC rests on. Gravity does the holding.
 
 **6.2 Ledge depth `lip_depth = 14.0`.** The user asked for deeper ledges for confident
 support. The clear finger channel must stay above ~25 mm so a finger can drag the DAC
-out. It is now 34.9 mm with the corrected device width. **Needs supports to print.**
+out. It is now 35.4 mm with the corrected device width. **Needs supports to print.**
 
 **6.3 Volume-ball scallop.** The user's photo clarified the request: retain the shallow
 opening through the vertical wall and ledge, but leave a `button_edge_t = 2.5` strip at
